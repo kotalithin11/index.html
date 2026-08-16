@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lithin Kota — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F3F6F9;
+    --surface: #FFFFFF;
+    --ink: #172431;
+    --muted: #5C6B7A;
+    --faint: #93A1AF;
+    --teal: #0E7C86;
+    --teal-dark: #0A5F67;
+    --coral: #EF5B48;
+    --amber: #E0A72E;
+    --border: #DCE4EB;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(23,36,49,0.04), 0 8px 24px -12px rgba(23,36,49,0.10);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top tab bar (browser-tab motif, reused as nav) ---------- */
+  .tabbar{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(243,246,249,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabbar-inner{
+    max-width: 920px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 2px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .tabbar-inner::-webkit-scrollbar{ display:none; }
+  .tab{
+    font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+    color: var(--muted); background: transparent; border: none;
+    padding: 14px 14px 12px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .tab:hover{ color: var(--ink); }
+  .tab.active{ color: var(--teal-dark); border-bottom-color: var(--teal); }
+
+  /* ---------- Browser window chrome (signature element) ---------- */
+  .browser{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .browser-chrome{
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px;
+    background: #EDF1F5;
+    border-bottom: 1px solid var(--border);
+  }
+  .dots{ display:flex; gap:6px; flex-shrink:0; }
+  .dots span{ width:9px; height:9px; border-radius:50%; display:block; }
+  .dots span:nth-child(1){ background:#F0625A; }
+  .dots span:nth-child(2){ background:#EFB93E; }
+  .dots span:nth-child(3){ background:#57BE6C; }
+  .addr{
+    flex: 1;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .addr b{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding: 48px 0 64px; }
+  .hero .browser-body{ padding: 44px 40px 40px; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12.5px; color: var(--teal-dark);
+    background: rgba(14,124,134,0.09); border: 1px solid rgba(14,124,134,0.22);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 10px; border-radius: 100px; margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background: var(--teal); flex-shrink:0; }
+
+  .hero h1{
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(32px, 5.4vw, 52px);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .hero .role{
+    font-family: var(--mono); font-size: clamp(16px, 2.4vw, 20px);
+    color: var(--teal-dark); font-weight: 500;
+    margin-bottom: 22px;
+    min-height: 1.4em;
+  }
+  .hero .role .cursor{
+    display: inline-block; width: 9px; height: 1.1em; background: var(--coral);
+    margin-left: 3px; vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+
+  .hero p.summary{
+    font-size: 16.5px; color: var(--muted); max-width: 60ch; margin-bottom: 30px;
+  }
+
+  .btnrow{ display:flex; flex-wrap: wrap; gap: 12px; }
+  .btn{
+    font-family: var(--sans); font-weight: 600; font-size: 14.5px;
+    padding: 11px 20px; border-radius: 8px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn-primary{ background: var(--ink); color: #fff; }
+  .btn-primary:hover{ background: #0E1A26; box-shadow: 0 6px 16px -6px rgba(23,36,49,0.4); }
+  .btn-ghost{ background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-ghost:hover{ border-color: var(--teal); color: var(--teal-dark); }
+
+  /* ---------- Sections ---------- */
+  section{ padding: 12px 0 64px; scroll-margin-top: 64px; }
+  .section-head{ display:flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+  .section-head .idx{ font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+  .section-head h2{
+    font-family: var(--mono); font-size: 15px; font-weight: 600;
+    text-transform: lowercase; color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .section-head::after{
+    content:''; flex:1; height:1px; background: var(--border);
+  }
+
+  .card{
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+
+  /* About - comment block style */
+  .about-card{ padding: 26px 28px; font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.85; }
+  .about-card .cm{ color: var(--faint); }
+
+  /* Skills - package.json style */
+  .code-card{ overflow: hidden; }
+  .code-card .browser-chrome .addr{ text-align: left; }
+  .code-block{ padding: 22px 26px 26px; font-family: var(--mono); font-size: 13.5px; overflow-x: auto; }
+  .code-block .ln{ color: var(--faint); display: inline-block; width: 18px; user-select: none; }
+  .code-block .punc{ color: var(--faint); }
+  .code-block .key{ color: var(--coral); }
+  .code-block .str{ color: var(--teal-dark); }
+  .code-block .com{ color: var(--faint); font-style: italic; }
+  .code-block div{ white-space: pre; }
+
+  /* Projects */
+  .project-card{ overflow: hidden; }
+  .project-body{ padding: 24px 28px 28px; }
+  .project-body h3{ font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .tags{ display:flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .tag{
+    font-family: var(--mono); font-size: 11.5px; color: var(--teal-dark);
+    background: rgba(14,124,134,0.08); border: 1px solid rgba(14,124,134,0.2);
+    padding: 3px 9px; border-radius: 100px;
+  }
+  .project-body ul{ padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .project-body li{ margin-bottom: 8px; }
+  .project-body li::marker{ color: var(--coral); }
+
+  /* Education timeline */
+  .timeline{ position: relative; padding-left: 26px; }
+  .timeline::before{ content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background: var(--border); }
+  .tl-item{ position: relative; padding-bottom: 26px; }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-26px; top:5px; width:11px; height:11px;
+    border-radius:50%; background: var(--surface); border: 2px solid var(--teal);
+  }
+  .tl-year{ font-family: var(--mono); font-size: 12px; color: var(--teal-dark); margin-bottom: 4px; }
+  .tl-item h3{ font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+  .tl-item p{ color: var(--muted); font-size: 14.5px; }
+
+  /* Contact / footer */
+  .contact-browser .browser-body{ padding: 40px; text-align: center; }
+  .contact-browser h2{
+    font-family: var(--mono); font-size: clamp(22px, 3.4vw, 30px);
+    margin-bottom: 12px; letter-spacing: -0.01em;
+  }
+  .contact-browser p{ color: var(--muted); max-width: 46ch; margin: 0 auto 26px; }
+  .contact-browser .btnrow{ justify-content: center; }
+
+  footer{ text-align:center; padding: 30px 0 50px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+  /* Reveal on scroll */
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.show{ opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px){
+    .hero .browser-body{ padding: 32px 22px 30px; }
+    .about-card, .project-body, .code-block, .contact-browser .browser-body{ padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabbar" aria-label="Section navigation">
+  <div class="tabbar-inner" id="tabbar">
+    <button class="tab active" data-target="hero">index.html</button>
+    <button class="tab" data-target="about">about.md</button>
+    <button class="tab" data-target="skills">skills.json</button>
+    <button class="tab" data-target="projects">projects/</button>
+    <button class="tab" data-target="education">education.log</button>
+    <button class="tab" data-target="contact">contact.sh</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="browser">
+      <div class="browser-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="addr">🔒 <b>lithinkota.dev</b></div>
+      </div>
+      <div class="browser-body">
+        <div class="eyebrow">Open to entry-level roles · Graduating 2026</div>
+        <h1>Lithin Kota</h1>
+        <div class="role">&gt; Frontend Developer<span class="cursor"></span></div>
+        <p class="summary">Computer Science &amp; Engineering graduate building clean, responsive, user-focused interfaces with HTML, CSS and JavaScript — backed by hands-on programming experience in Python and a habit of learning by building.</p>
+        <div class="btnrow">
+          <a class="btn btn-primary" href="mailto:kotalithin@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://github.com/kotalithin11" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/kota-lithin-b959363a6" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head"><span class="idx">01</span><h2>about.md</h2></div>
+    <div class="card about-card reveal">
+      <span class="cm">/* a short intro */</span><br><br>
+      I'm a final-year CSE student from Khammam, Telangana, currently finishing my B.Tech and preparing to start out as a frontend developer. I like the part of web development where a design turns into something you can actually click through — getting spacing, states and responsiveness to feel right. Outside of frontend work, I've also spent time on an applied computer-vision project in Python, which sharpened how I debug and reason about systems end to end.
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head"><span class="idx">02</span><h2>skills.json</h2></div>
+    <div class="card code-card reveal">
+      <div class="browser-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="addr">skills.json</div>
+      </div>
+      <div class="code-block"><div><span class="punc">{</span></div><div>  <span class="key">"frontend"</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"HTML5"</span><span class="punc">,</span> <span class="str">"CSS3"</span><span class="punc">,</span> <span class="str">"JavaScript"</span><span class="punc">,</span> <span class="str">"Responsive Design"</span><span class="punc">],</span></div><div>  <span class="key">"tools"</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Git"</span><span class="punc">,</span> <span class="str">"GitHub"</span><span class="punc">,</span> <span class="str">"Spyder IDE"</span><span class="punc">],</span></div><div>  <span class="key">"programming"</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Python"</span><span class="punc">],</span></div><div>  <span class="key">"databases"</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Relational DB basics"</span><span class="punc">],</span></div><div>  <span class="key">"strengths"</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Problem solving"</span><span class="punc">,</span> <span class="str">"Communication"</span><span class="punc">,</span> <span class="str">"Adaptability"</span><span class="punc">,</span> <span class="str">"Teamwork"</span><span class="punc">]</span></div><div><span class="punc">}</span> <span class="com">// always learning</span></div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head"><span class="idx">03</span><h2>projects/</h2></div>
+    <div class="card project-card reveal">
+      <div class="browser-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="addr">projects/yolov11m-traffic-detection</div>
+      </div>
+      <div class="project-body">
+        <h3>Enhanced YOLOv11m for Real-Time Multi-Scale Traffic Detection under Haze Conditions</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Spyder IDE</span><span class="tag">Computer Vision</span></div>
+        <ul>
+          <li>Built and trained an enhanced YOLOv11m object detection model in Python to improve real-time, multi-scale vehicle detection accuracy in low-visibility, hazy traffic conditions.</li>
+          <li>Developed and tested the full model workflow in Spyder IDE — data preprocessing, training and evaluation.</li>
+          <li>Improved detection reliability in degraded-visibility environments, sharpening applied problem-solving and attention to model performance.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head"><span class="idx">04</span><h2>education.log</h2></div>
+    <div class="card reveal" style="padding:28px 30px;">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2022 — 2026</div>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>Guru Nanak Institute of Technical Campus · CGPA 7.5/10</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2020 — 2022</div>
+          <h3>Intermediate (MPC)</h3>
+          <p>Sri Chaitanya Arts College, Telangana State Board of Intermediate Education · 84%</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2020</div>
+          <h3>Secondary School Certificate (SSC)</h3>
+          <p>Sri Chaitanya International School, Board of Secondary Education, Telangana · CGPA 10/10</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head"><span class="idx">05</span><h2>contact.sh</h2></div>
+    <div class="browser contact-browser reveal">
+      <div class="browser-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="addr">🔒 lithinkota.dev/contact</div>
+      </div>
+      <div class="browser-body">
+        <h2>Let's build something.</h2>
+        <p>Looking for an entry-level frontend developer who's ready to learn fast and ship clean interfaces? I'd love to talk.</p>
+        <div class="btnrow">
+          <a class="btn btn-primary" href="mailto:kotalithin@gmail.com">kotalithin@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:+919966684159">+91 99666 84159</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Khammam, Telangana, India — built with HTML, CSS &amp; JS</footer>
+
+<script>
+  // Tab nav: click to scroll, scrollspy to highlight active tab
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const sections = tabs.map(t => document.getElementById(t.dataset.target));
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const el = document.getElementById(tab.dataset.target);
+      if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => s && spy.observe(s));
+
+  // Reveal on scroll
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); reveal.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
+
+  // Typewriter for role line (respects reduced motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const roleEl = document.querySelector('.hero .role');
+  if(roleEl && !prefersReduced){
+    const text = 'Frontend Developer';
+    const cursor = roleEl.querySelector('.cursor');
+    roleEl.textContent = '> ';
+    roleEl.appendChild(cursor);
+    let i = 0;
+    const typer = setInterval(() => {
+      if(i < text.length){
+        cursor.insertAdjacentText('beforebegin', text[i]);
+        i++;
+      } else {
+        clearInterval(typer);
+      }
+    }, 55);
+  }
+</script>
+
+</body>
+</html>
